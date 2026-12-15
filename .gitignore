@@ -1,0 +1,18 @@
+# Built by build.ps1
+files/mods/car-radio-toast/
+files/mods/carradio-toast.dll
+files/mods/README-Car-Radio.txt
+dist/
+src/toast/bin/
+src/toast/obj/
+src/toast-loader/target/
+
+# Left by running Car Radio from this folder
+*.log
+musicmode.ini
+car-radio-stream/
+
+# Editors
+.vs/
+.vscode/
+*.user
