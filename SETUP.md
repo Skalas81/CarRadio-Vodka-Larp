@@ -59,6 +59,7 @@ Updating from 1.x removes the old drive-detecting mod (`musicmode.dll`), because
 | **No song card** | The card shows only while the car radio is on and tuned to Custom. Check that `mods\carradio-toast.dll` exists (not `.off`). `mods\car-radio-stream\spotify.log` lists each card. |
 | **Spotify stops when I get out** | `mods\car-radio-stream\spotify.log` says what happened. This works with the Spotify **app**, not the web player. |
 | **A radio station is silent** | `mods\car-radio-stream\stream.log`. Check the link plays in a browser. |
+| **Custom is silent and the wheel's skip / pause do nothing** (Spotify) | Windows' media controls are stuck, so the wheel can't find Spotify. `radio.log` then says *"Windows media controls aren't available"*. Quit apps that may hold a media session (Clipchamp is a known one), then restart **Now Playing Session Manager Service** in `services.msc` and start the game again. |
 | **The game crashes at start with VISE** | Switch VISE off (VODKA launcher, or rename `xinput1_4.dll` to `xinput1_4.dll.off`) and report it to the VISE project. |
 | **Windows warns about the files** | They aren't signed. Choose *More info → Run anyway*, or right-click the zip → *Properties → Unblock* before unzipping. |
 

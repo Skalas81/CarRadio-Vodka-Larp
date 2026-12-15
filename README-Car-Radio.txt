@@ -106,6 +106,11 @@ SOMETHING DOES NOT WORK?
   car-radio-wheel\setup.log (in your game folder) has everything the setup
   printed. A common cause: another mod's xinput1_4.dll in the runner folder
   (Larp\bin, or beside vodka.exe); Car Radio asks before putting it aside.
+- Custom is silent and the wheel's skip / pause do nothing (Spotify): Windows'
+  media controls are stuck (radio.log says "Windows media controls aren't
+  available"). Quit apps that may hold a media session (Clipchamp is a known
+  one), restart "Now Playing Session Manager Service" in services.msc, and start
+  the game again.
 - Stations: car-radio-stream\stream.log says what the stream did.
 - The wheel's own log: plugins\gta6-custom-radio\radio.log (LarpCity: in bin).
 - Windows warning when you open the files: they are not signed. Choose More info
