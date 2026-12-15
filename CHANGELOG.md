@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- **Spotify plays again when you get back in the car after a mission.** If Spotify was paused while you were out of the car (a mission, a cutscene), Car Radio presses play when you get back in on Custom. Before, you had to press play in Spotify yourself. A pause you make yourself with the radio on is still left alone.
+- SETUP.md: what to do when Windows' media controls are stuck (Custom silent, the wheel's skip / pause doing nothing).
+
 ## 2.0.0
 
 **Car Radio now plays only on the radio wheel.**

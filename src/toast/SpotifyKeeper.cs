@@ -12,6 +12,8 @@ namespace CarRadioToast;
 /// which the game does when you get out. A game station keeps going meanwhile, so Spotify should
 /// too: when the wheel mod pauses it right after "car radio off", this mutes Spotify's sound and
 /// plays it again; "car radio on" unmutes it. The wheel mod's own radio.log says what it does.
+/// Paused while you were out anyway (later than that, or during a mission, a cutscene, near a
+/// radio): back in the car on Custom, this presses play if the wheel mod doesn't.
 /// Spotify is never left muted: the game closing (or the next start, after a crash) unmutes it,
 /// and pauses it if it was only playing because of this.
 /// </summary>
@@ -24,7 +26,7 @@ public sealed class SpotifyKeeper
     string path;
     long pos = -1;
     string partial = "";
-    bool spotifySource, away, gamePaused, kept, busy;
+    bool spotifySource, away, gamePaused, kept, busy, radioOff, onCustom, pausedOut;
     int tries;
     DateTime awayAt;
 
@@ -109,8 +111,16 @@ public sealed class SpotifyKeeper
         else if (m.StartsWith("custom-radio: [")) spotifySource = false;     // a song from another source
         else if (m.StartsWith("custom-radio: game paused")) gamePaused = true;
         else if (m.StartsWith("custom-radio: game resumed")) gamePaused = false;
+        else if (m.StartsWith("custom-radio: game radio station "))
+        {
+            // "... F60CF1EA = Custom (...)": Custom; another station: not; 00000000 is a moment between.
+            if (m.Contains(" = Custom")) onCustom = true;
+            else if (!m.StartsWith("custom-radio: game radio station 00000000")) onCustom = false;
+        }
+        else if (m.StartsWith("media: Spotify reports playing")) pausedOut = false;
         else if (m.StartsWith("custom-radio: car radio off"))
         {
+            radioOff = true;
             away = spotifySource;
             awayAt = DateTime.Now;
             tries = 0;
@@ -118,6 +128,11 @@ public sealed class SpotifyKeeper
         else if (m.StartsWith("custom-radio: car radio on"))
         {
             away = false;
+            radioOff = false;
+            // Paused while you were out, and nothing played it since: play it, unless the wheel
+            // mod does so itself in a moment.
+            if (pausedOut && act && spotifySource && onCustom) ResumeSoon();
+            pausedOut = false;
             if (kept && act)
             {
                 kept = false;
@@ -126,14 +141,28 @@ public sealed class SpotifyKeeper
                 log("spotify: car radio on: unmuted");
             }
         }
-        else if (m.StartsWith("media: Spotify reports paused") && act && away && !gamePaused && !busy)
+        else if (m.StartsWith("media: Spotify reports paused") && radioOff)
         {
+            pausedOut = true;
+            if (!act || !away || gamePaused || busy) return;
             // Your own pause long after leaving the car is left alone; so is the pause menu's.
             if (!kept && DateTime.Now - awayAt > Window) return;
             // If the wheel mod keeps pausing it, it wins: no tug of war.
             if (++tries > 3) { log("spotify: paused again and again: left paused"); away = false; return; }
             KeepPlaying();
         }
+    }
+
+    async void ResumeSoon()
+    {
+        await Task.Delay(1500);
+        if (radioOff || !onCustom || !spotifySource) return;      // out again, or tuned away
+        bool ok = await RunMedia(async s =>
+        {
+            if (s.GetPlaybackInfo().PlaybackStatus != GlobalSystemMediaTransportControlsSessionPlaybackStatus.Paused) return false;
+            return await s.TryPlayAsync();
+        });
+        if (ok) log("spotify: back in the car: Spotify was paused while you were out: playing it");
     }
 
     async void KeepPlaying()

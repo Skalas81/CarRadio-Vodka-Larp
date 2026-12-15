@@ -1,4 +1,4 @@
-CAR RADIO for LarpCity and VODKA  (version 2.0.0)
+CAR RADIO for LarpCity and VODKA  (version 2.0.1)
 =================================================
 
 Your own music as a station on the game's radio wheel: Custom. Get in a car,
@@ -70,8 +70,10 @@ moves with the song. It replaces the wheel's own song card, which Save turns off
 SPOTIFY AND GETTING OUT: Custom shows the Spotify logo while Spotify is chosen
 (your own logo.png comes back when you choose other music). The wheel pauses
 Spotify when you get out of the car; Car Radio plays it on, muted, so the song
-has moved on when you get back in, like the game's own stations. Pausing it
-yourself, the pause menu and other music are left alone. When the game closes,
+has moved on when you get back in, like the game's own stations. If it was paused
+anyway while you were out (a mission, a cutscene), Car Radio presses play when
+you get back in on Custom. Pausing it yourself on the wheel, the pause menu and
+other music are left alone. When the game closes,
 Spotify is unmuted and paused. car-radio-stream\spotify.log says what it did.
 
 RADIO STATIONS
